@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convenios al día · Maqueta del MVP (datos ficticios)</title>
+<!--
+  Maqueta funcional (wireframe) del MVP de "Convenios al día".
+  - Un solo archivo, sin librerías, sin fuentes ni imágenes externas: pensado para PC de gama baja y conexión lenta (RI-1, RI-2).
+  - Todos los datos son FICTICIOS ("Municipio de Valle Alto"). Sin logos municipales ni oficiales.
+  - Fecha simulada: lunes 12-04-2027 (rige el plazo gradual de 2027: 40 días hábiles para responder observaciones).
+-->
+<style>
+:root{--tx:#1d2430;--mut:#5b6575;--bd:#d5dae2;--bg:#f5f7fa;--card:#fff;--pri:#1f5fa8;--ok:#1d7a46;--okb:#e6f4ec;--warn:#8a5a00;--warnb:#fff4d6;--bad:#a32020;--badb:#fde8e8;--info:#e8f0fb}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header b{font-size:17px}
+.muni{color:var(--mut);font-size:13px}
+.demo{margin-left:auto;font-size:12px;background:var(--warnb);color:var(--warn);padding:3px 8px;border-radius:4px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--bd)}
+nav a{padding:7px 12px;border-radius:6px;color:var(--tx);text-decoration:none;font-size:14px;border:1px solid transparent}
+nav a:hover{background:var(--bg)}
+nav a.on{background:var(--info);border-color:#b9cdea;color:var(--pri);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:16px}
+section.scr{display:none}
+section.scr.on{display:block}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g32{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+@media (max-width:860px){.g2,.g32{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.tw{overflow-x:auto}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:var(--okb);color:var(--ok)}
+.warn{background:var(--warnb);color:var(--warn)}
+.bad{background:var(--badb);color:var(--bad)}
+.inf{background:var(--info);color:var(--pri)}
+.kpi .n{font-size:26px;font-weight:700}
+.kpi .l{font-size:13px;color:var(--mut)}
+.btn{display:inline-block;padding:8px 14px;border-radius:6px;border:1px solid var(--pri);background:var(--pri);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.btn.sec{background:#fff;color:var(--pri)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:13px;color:var(--mut)}
+.callout{border-left:4px solid var(--pri);background:var(--info);padding:8px 12px;border-radius:4px;font-size:14px;margin:10px 0}
+.callout.w{border-color:var(--warn);background:var(--warnb)}
+.callout.b{border-color:var(--bad);background:var(--badb)}
+.doc{border:1px dashed var(--bd);border-radius:6px;padding:12px;background:#fbfcfd;font-size:13px}
+.bar{height:8px;background:#e7ebf0;border-radius:4px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{padding:6px 0;border-bottom:1px solid var(--bd);display:flex;gap:8px;align-items:flex-start}
+.chk li:last-child{border-bottom:0}
+.ic{width:20px;flex:0 0 20px;text-align:center;font-weight:700}
+.ic.ok{background:none;color:var(--ok)}.ic.warn{background:none;color:var(--warn)}.ic.bad{background:none;color:var(--bad)}
+textarea{width:100%;min-height:170px;font:inherit;font-size:14px;padding:10px;border:1px solid var(--bd);border-radius:6px}
+.big{font-size:34px;font-weight:700;line-height:1}
+.ann{margin-top:22px;font-size:13px;color:var(--mut);border-top:1px solid var(--bd);padding-top:10px}
+.ann b{color:var(--tx)}
+tr.cut td{border-top:2px dashed var(--warn)}
+tr.out td{color:var(--mut)}
+.num{text-align:right;white-space:nowrap}
+.cmp{display:grid;grid-template-columns:110px 1fr 46px;gap:6px 10px;align-items:center;font-size:14px}
+.cmp .bar{height:10px}
+.trend{display:flex;align-items:flex-end;gap:10px;height:90px;margin-top:8px}
+.trend div{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.trend span{display:block;background:#8fb0d9;border-radius:3px 3px 0 0;margin-bottom:4px}
+.src{font-size:11px;font-weight:600;padding:0 6px;border-radius:8px;background:#eef0f3;color:var(--mut);margin-left:4px;white-space:nowrap}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:18px}
+@media print{header,nav,.np,footer,.ann{display:none!important}section.scr{display:none!important}section.print{display:block!important}body{background:#fff}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <b>Convenios al día</b>
+  <span class="muni">Municipio de Valle Alto (ficticio) · Dirección de Administración y Finanzas · Usuario: encargada de rendiciones</span>
+  <span class="demo">MAQUETA · datos ficticios · hoy: lun 12-04-2027</span>
+</header>
+<nav id="nav">
+  <a href="#ingreso">1 · Ingreso de convenio</a>
+  <a href="#calendario">2 · Calendario y riesgo</a>
+  <a href="#rendicion">3 · Preparar rendición</a>
+  <a href="#observaciones">4 · Observaciones</a>
+  <a href="#cola">5 · Cola de trabajo</a>
+  <a href="#tablero">6 · Tablero de KPI</a>
+</nav>
+<main>
+<p class="note" id="leyenda" style="margin:0 0 12px">Origen de cada alerta: <span class="src">Regla</span> norma o regla fija · <span class="src">Modelo</span> ML (riesgo, anomalías, similitud) · <span class="src">IA</span> modelo de lenguaje, siempre con una persona que confirma · <span class="src">Cruce externo</span> SII o Mercado Público · <span class="src">Metadatos</span> fecha, GPS y huellas de fotos y PDF.</p>
+
+<!-- ============ PANTALLA 1: INGRESO (H1) ============ -->
+<section class="scr" id="ingreso">
+  <h1>Ingreso de convenio</h1>
+  <p class="sub">La IA lee el convenio y propone la ficha con los 10 contenidos mínimos del art. 26 de la Res. CGR 2/2026. Una persona confirma.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Documento</h2>
+      <div class="doc">
+        <b>Convenio FRIL 2027 · Mejoramiento plaza Los Aromos.pdf</b><br>
+        18 páginas · 1,2 MB · subido desde PC de oficina<br>
+        Otorgante: Gobierno Regional · Monto: $79.850.000<br>
+        Resolución aprobatoria: Res. Ex. 0412 del 08-02-2027
+      </div>
+      <p class="row" style="margin-top:10px"><span class="pill ok">Leído</span><span class="note">Procesado en el lote de las 13:00 · 2 min · servidor en Chile</span></p>
+      <div class="callout">Si el convenio está en papel, se puede <b>fotografiar con el celular</b>. Las fotos se suben por partes y se leen con OCR en el servidor.</div>
+      <h2 style="margin-top:14px">Norma aplicable <span class="src">Regla</span></h2>
+      <p style="margin:0">Res. CGR 2/2026: el convenio es posterior al 01-07-2026.<br><span class="note">Los convenios anteriores siguen con la Res. 30/2015 (1° transitorio).</span></p>
+      <h2 style="margin-top:14px">Control de fraccionamiento (T14) <span class="src">Regla</span></h2>
+      <p style="margin:0"><span class="pill ok">Sin alerta</span> No hay otros convenios del mismo otorgante, con el mismo objetivo y la misma asignación.</p>
+    </div>
+    <div class="card">
+      <h2>Ficha propuesta (art. 26) <span class="src">IA</span></h2>
+      <div class="tw"><table>
+        <tr><th>#</th><th>Contenido mínimo</th><th>Lo que encontró la IA</th><th>Pág.</th><th>Estado</th></tr>
+        <tr><td>1</td><td>Procedimiento de rendición (art. 25)</td><td>Informes mensuales dentro de 15 días hábiles; informe final</td><td>7</td><td><span class="pill ok">OK</span></td></tr>
+        <tr><td>2</td><td>Objeto y actividades</td><td>Mejoramiento de plaza: pavimentos, iluminación, juegos</td><td>2</td><td><span class="pill ok">OK</span></td></tr>
+        <tr><td>3</td><td>Conceptos de gasto financiables</td><td>Obras civiles; no incluye gastos administrativos ni honorarios</td><td>4</td><td><span class="pill ok">OK</span></td></tr>
+        <tr><td>4</td><td>Rendición por SISREC</td><td>"…a través de la plataforma SISREC…"</td><td>7</td><td><span class="pill ok">OK</span></td></tr>
+        <tr><td>5</td><td>Receptor al día con otros convenios</td><td>Certificado del otorgante adjunto</td><td>16</td><td><span class="pill ok">OK</span></td></tr>
+        <tr><td>6</td><td>Cláusula de restitución con plazo preciso</td><td>Menciona la restitución, pero <b>no fija un plazo</b></td><td>9</td><td><span class="pill bad">Falta</span></td></tr>
+        <tr><td>7</td><td>Hitos diferidos (solo receptores privados)</td><td>No aplica: el receptor es público</td><td>—</td><td><span class="pill inf">N/A</span></td></tr>
+        <tr><td>8</td><td>Plazo de ejecución y vigencia</td><td>Ejecución: 240 días corridos. Vigencia: hasta el 31-12-2028</td><td>5</td><td><span class="pill warn">Revisar</span></td></tr>
+        <tr><td>9</td><td>Imputación presupuestaria y año</td><td>Subt. 33, ítem 03 · año 2027</td><td>3</td><td><span class="pill ok">OK</span></td></tr>
+        <tr><td>10</td><td>Disponibilidad presupuestaria</td><td>Certificado de disponibilidad N° 115</td><td>17</td><td><span class="pill ok">OK</span></td></tr>
+      </table></div>
+      <div class="callout w"><span class="src">IA</span> <b>Revisar 8:</b> la IA no distingue con certeza si los 240 días se cuentan desde la firma o desde la resolución aprobatoria. Confírmelo en la pág. 5.</div>
+      <div class="callout b"><span class="src">IA</span> <b>Falta 6:</b> sugerencia: pedir al otorgante que precise el plazo de restitución antes de la primera rendición.</div>
+      <div class="row np" style="margin-top:12px">
+        <button class="btn">Confirmar ficha y generar calendario</button>
+        <button class="btn sec">Corregir un campo</button>
+        <span class="note">La IA propone; una persona confirma. Cada corrección se guarda para medir la exactitud (H1).</span>
+      </div>
+    </div>
+  </div>
+  <div class="ann"><b>Para la tesis:</b> H1 se mide como exactitud por campo contra un etiquetado manual. Los estados "Revisar" y "Falta" son la salida que ve el usuario. La lectura se hace en lotes para compartir el servidor (RI-5).</div>
+</section>
+
+<!-- ============ PANTALLA 2: CALENDARIO Y RIESGO (H15) ============ -->
+<section class="scr" id="calendario">
+  <h1>Calendario y panel de riesgo</h1>
+  <p class="sub">Todas las obligaciones de los 38 convenios activos, ordenadas por urgencia. Incluye los convenios sin movimiento: igual deben informar cada mes (art. 25).</p>
+  <div class="grid g4">
+    <div class="card kpi"><div class="n">38</div><div class="l">convenios activos · 7 otorgantes</div></div>
+    <div class="card kpi"><div class="n" style="color:var(--bad)">3</div><div class="l">informes mensuales vencen esta semana</div></div>
+    <div class="card kpi"><div class="n" style="color:var(--warn)">2</div><div class="l">observaciones abiertas con plazo</div></div>
+    <div class="card kpi"><div class="n">$412 M</div><div class="l">transferido y aún por rendir</div></div>
+  </div>
+  <div class="grid g32" style="margin-top:14px">
+    <div class="card">
+      <h2>Próximos vencimientos <span class="src">Regla</span></h2>
+      <div class="tw"><table>
+        <tr><th>Vence</th><th>Convenio</th><th>Obligación</th><th>Estado</th><th>Responsable</th></tr>
+        <tr><td><b>14-04</b><br><span class="note">2 días háb.</span></td><td>FRIL · Plaza Los Aromos</td><td>Informe mensual de marzo</td><td><span class="pill warn">En preparación</span></td><td>DAF</td></tr>
+        <tr><td><b>14-04</b><br><span class="note">2 días háb.</span></td><td>PMU · Sede vecinal El Molle</td><td>Informe mensual de marzo · <b>sin gasto</b></td><td><span class="pill bad">Sin iniciar</span></td><td>SECPLAN</td></tr>
+        <tr><td><b>16-04</b><br><span class="note">4 días háb.</span></td><td>Salud · Programa de apoyo APS</td><td>Informe mensual de marzo</td><td><span class="pill ok">Listo para subir</span></td><td>Depto. Salud</td></tr>
+        <tr><td><b>19-04</b></td><td>Cultura · Fondo de actividades</td><td>Responder observación</td><td><span class="pill warn">Borrador</span></td><td>DIDECO</td></tr>
+        <tr><td><b>30-04</b></td><td>FNDR · Agua potable rural</td><td>Informe final</td><td><span class="pill inf">Planificado</span></td><td>SECPLAN</td></tr>
+      </table></div>
+      <div class="callout w"><span class="src">Regla</span> El informe "sin gasto" del PMU también debe presentarse: si no se presenta, la cuenta "se tendrá por no rendida" (art. 25).</div>
+      <p class="note np">Avisos enviados por correo y dentro de la aplicación, 5 y 2 días hábiles antes. <a href="#" onclick="window.print();return false">Imprimir calendario</a> (modo papel).</p>
+    </div>
+    <div class="card">
+      <h2>Riesgo de observación o atraso (H15) <span class="src">Modelo</span></h2>
+      <table>
+        <tr><th>Convenio</th><th>Riesgo</th></tr>
+        <tr><td>Cultura · Fondo de actividades<br><span class="note">Observado antes en este otorgante · receptor privado intermedio · muchos gastos chicos</span></td><td><div class="bar"><i style="width:82%;background:var(--bad)"></i></div><span class="note">Alto</span></td></tr>
+        <tr><td>FRIL · Plaza Los Aromos<br><span class="note">Obra con aumento de plazo · primer convenio con Res. 2/2026</span></td><td><div class="bar"><i style="width:58%;background:var(--warn)"></i></div><span class="note">Medio</span></td></tr>
+        <tr><td>Salud · Programa APS<br><span class="note">Historial al día · gastos recurrentes</span></td><td><div class="bar"><i style="width:18%;background:var(--ok)"></i></div><span class="note">Bajo</span></td></tr>
+      </table>
+      <p class="note">El puntaje ordena dónde mirar primero. Siempre muestra los motivos. No acusa a nadie.</p>
+      <h2 style="margin-top:14px">Antigüedad de lo pendiente <span class="src">Regla</span></h2>
+      <table>
+        <tr><th>Tramo</th><th>Monto por rendir</th></tr>
+        <tr><td>Hasta 30 días</td><td>$268 M</td></tr>
+        <tr><td>31 a 90 días</td><td>$121 M</td></tr>
+        <tr><td>Más de 90 días</td><td><b style="color:var(--bad)">$23 M</b> · 2 convenios</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="ann"><b>Para la tesis:</b> H15 se entrena con proyectos públicos cerrados de INFOSISREC, Censo y SINIM, y se compara con una regla simple. La antigüedad por obligación responde a lo que el IF 968/2024 encontró que faltaba (RV-8).</div>
+</section>
+
+<!-- ============ PANTALLA 3: PREPARAR RENDICIÓN (T1–T14) ============ -->
+<section class="scr" id="rendicion">
+  <h1>Preparar rendición · FRIL Plaza Los Aromos · marzo 2027</h1>
+  <p class="sub">El sistema revisa cada gasto con reglas, pide la evidencia que corresponde a su tipo y muestra un semáforo. El paquete se genera cuando no quedan rojos.</p>
+  <div class="grid g32">
+    <div class="card">
+      <h2>Resultado de la revisión <span class="pill bad">1 rojo</span> <span class="pill warn">3 amarillos</span> <span class="pill ok">7 verdes</span></h2>
+      <ul class="chk">
+        <li><span class="ic bad">●</span><div><b>T2 · Gasto fuera de fecha.</b><span class="src">Regla</span> La factura 8841 ($3.120.000) es del 02-02-2027, anterior a la resolución que aprueba el convenio (08-02-2027). Solo cuenta el gasto posterior a la total tramitación (art. 36).<br><span class="note">Acción: retirar de esta rendición o adjuntar respaldo de que la fecha es otra.</span></div></li>
+        <li><span class="ic warn">●</span><div><b>T9 · Respaldo de la prestación.</b><span class="src">Regla</span> El estado de pago N° 2 no tiene el acta de visita de la Inspección Técnica de Obras (ITO).<br><span class="note">Para obras, la factura sola no basta.</span></div></li>
+        <li><span class="ic warn">●</span><div><b>Evidencia · Foto de avance.</b><span class="src">Metadatos</span> 1 de 6 fotos tiene fecha de captura del 18-01-2027, antes del inicio de la obra.<br><span class="note">Puede ser una foto del estado previo. Indicar si corresponde.</span></div></li>
+        <li><span class="ic warn">●</span><div><b>T9 · Libro de obras.</b><span class="src">Regla</span> No se registra la recepción de ensayos de hormigón del mes.<br><span class="note">Hallazgo frecuente en inspecciones de obras.</span></div></li>
+        <li><span class="ic ok">✓</span><div><b>T6 · Cuadratura.</b><span class="src">Regla</span> Saldo inicial + transferido − gastado = saldo final. Cuadra con la cartola.</div></li>
+        <li><span class="ic ok">✓</span><div><b>Anomalías de gasto.</b><span class="src">Modelo</span> Ningún monto atípico para obras de este tipo y tamaño.</div></li>
+        <li><span class="ic ok">✓</span><div><b>T8 · Duplicados.</b><span class="src">Regla</span> Ningún documento fue rendido antes en este u otro convenio.</div></li>
+        <li><span class="ic ok">✓</span><div><b>T3 · Ítem financiable.</b><span class="src">IA</span> Todos los gastos corresponden a obras civiles, según la cláusula de ítems financiables del convenio (pág. 4).</div></li>
+        <li><span class="ic ok">✓</span><div><b>T7 · Origen e imputación.</b><span class="src">Regla</span> Todos los documentos indican el código del proyecto.</div></li>
+        <li><span class="ic ok">✓</span><div><b>Cruce SII.</b><span class="src">Cruce externo</span> Las 4 facturas son válidas y no están cedidas (T13).</div></li>
+        <li><span class="ic ok">✓</span><div><b>T1 · Plazo.</b><span class="src">Regla</span> Se puede presentar a tiempo: vence el 14-04-2027.</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Checklist de evidencia · tipo "obras"</h2>
+      <ul class="chk">
+        <li><span class="ic ok">✓</span><div>Factura válida en SII</div></li>
+        <li><span class="ic ok">✓</span><div>Estado de pago firmado</div></li>
+        <li><span class="ic warn">!</span><div>Acta o informe de la ITO</div></li>
+        <li><span class="ic ok">✓</span><div>Fotos de avance con fecha y ubicación</div></li>
+        <li><span class="ic warn">!</span><div>Libro de obras: hoja del mes</div></li>
+        <li><span class="ic ok">✓</span><div>Ensayos y certificados de materiales</div></li>
+        <li><span class="ic ok">✓</span><div>Comprobante de pago y cartola</div></li>
+      </ul>
+      <p class="note">Otros tipos tienen su propia lista: honorarios (contrato e informe de actividades), compras (orden de compra y recepción conforme), actividades (lista de asistencia y registro).</p>
+      <div class="callout">Firma: el informe mensual requiere la <b>firma electrónica avanzada</b> del responsable (arts. 11 y 12).</div>
+      <div class="row np" style="margin-top:10px">
+        <button class="btn" disabled title="Resuelva el punto rojo primero">Generar paquete para SISREC</button>
+        <button class="btn sec" onclick="window.print()">Imprimir checklist</button>
+      </div>
+      <p class="note">El sistema prepara el paquete. <b>Una persona lo sube a SISREC y lo firma.</b></p>
+    </div>
+  </div>
+  <div class="ann"><b>Para la tesis:</b> las reglas T1–T14 se evalúan con precisión y exhaustividad sobre expedientes sintéticos con errores sembrados. El semáforo nunca bloquea a la persona: solo el paquete espera hasta que no haya rojos.</div>
+</section>
+
+<!-- ============ PANTALLA 4: OBSERVACIONES ============ -->
+<section class="scr" id="observaciones">
+  <h1>Observaciones · Fondo de actividades culturales · rendición de enero</h1>
+  <p class="sub">Registro de la observación recibida, plazo según el año y borrador de respuesta asistido.</p>
+  <div class="grid g32">
+    <div class="card">
+      <h2>Observación recibida</h2>
+      <div class="doc">"Se observan $1.840.000 por talleres de los meses de diciembre y enero, para los cuales no se acompañan antecedentes que acrediten la ejecución de las actividades ni la participación de los beneficiarios."<br><span class="note">Recibida el 22-03-2027 · ingresada por DAF</span></div>
+      <p class="row" style="margin-top:10px"><b>Clasificación propuesta:</b><span class="src">IA</span><span class="pill warn">T9 · Actividad no acreditada</span><span class="note">confianza alta · confirmar</span></p>
+      <h2 style="margin-top:14px">Borrador de respuesta <span class="src">IA</span></h2>
+      <textarea>Junto con saludar, y en respuesta a la observación de la rendición de enero, se adjuntan los antecedentes que acreditan la ejecución de los talleres de diciembre y enero:
+
+1. Listas de asistencia firmadas por sesión (8 sesiones).
+2. Registro fotográfico con fecha de cada sesión.
+3. Informe de actividades del monitor, con el detalle de los contenidos.
+
+[Completar: número de beneficiarios y lugar de ejecución]</textarea>
+      <h2 style="margin-top:14px">Documentos que faltan para responder</h2>
+      <ul class="chk">
+        <li><span class="ic warn">!</span><div>Listas de asistencia de diciembre (pedir a DIDECO)</div></li>
+        <li><span class="ic ok">✓</span><div>Listas de asistencia de enero</div></li>
+        <li><span class="ic warn">!</span><div>Informe de actividades del monitor: <b>muy parecido al de febrero</b> (94% de texto igual). Revisar antes de enviarlo.<span class="src">Modelo</span></div></li>
+      </ul>
+      <div class="row np" style="margin-top:10px"><button class="btn">Guardar y asignar a DIDECO</button><button class="btn sec">Marcar como respondida</button></div>
+    </div>
+    <div class="card">
+      <h2>Plazo para responder <span class="src">Regla</span></h2>
+      <div class="big">26</div>
+      <p style="margin:4px 0 0">días hábiles restantes</p>
+      <p class="note">Vence: lun 17-05-2027 (estimado).<br>Plazo de <b>40 días hábiles</b>, régimen gradual de 2027 (Res. 2/2026, 2° transitorio). En 2028 serán 30 y desde 2029, 20.</p>
+      <div class="bar" style="margin:8px 0"><i style="width:35%;background:var(--warn)"></i></div>
+      <p class="note">Avisos: 10, 5 y 2 días hábiles antes, a DIDECO y a DAF.</p>
+      <h2 style="margin-top:14px">Biblioteca de observaciones <span class="src">Modelo</span></h2>
+      <p style="margin:0">Este otorgante observó <b>3 veces</b> "actividad no acreditada" en talleres desde 2025.</p>
+      <div class="callout">Regla nueva propuesta: para gastos de talleres de este otorgante, pedir la lista de asistencia <b>antes</b> de rendir.</div>
+      <div class="row np"><button class="btn sec">Aprobar regla</button><span class="note">Revisión breve "sin culpas": qué faltó y cómo evitarlo.</span></div>
+    </div>
+  </div>
+  <div class="ann"><b>Para la tesis:</b> la clasificación de observaciones se mide como exactitud contra un etiquetado manual. La comparación de textos repetidos es el control RV-6, derivado del IF 620/2026.</div>
+</section>
+
+<!-- ============ PANTALLA 5: COLA DE TRABAJO PRIORIZADA (O1) ============ -->
+<section class="scr" id="cola">
+  <h1>Cola de trabajo de la semana</h1>
+  <p class="sub">Ordena las tareas por <b>pérdida esperada × urgencia</b> y las asigna hasta completar las horas disponibles del equipo. Es una sugerencia: la jefatura puede reordenar.</p>
+  <div class="grid g32">
+    <div class="card">
+      <h2>Tareas sugeridas · capacidad: 20 horas (declarada por DAF)</h2>
+      <div class="tw"><table>
+        <tr><th>#</th><th>Tarea</th><th class="num">P <span class="src">Modelo</span></th><th class="num">Monto en riesgo</th><th class="num">Días háb.</th><th class="num">Prioridad</th><th class="num">Horas</th></tr>
+        <tr><td>1</td><td>PMU · Sede El Molle · informe <b>sin gasto</b><br><span class="note">Si no se presenta, la cuenta se tiene por no rendida y se bloquean los fondos pendientes</span></td><td class="num">0,90</td><td class="num">$45,0 M</td><td class="num">2</td><td class="num"><b>20,3</b></td><td class="num">1</td></tr>
+        <tr><td>2</td><td>FRIL · Plaza Los Aromos · informe de marzo<br><span class="note">1 rojo y 3 amarillos pendientes</span></td><td class="num">0,58</td><td class="num">$18,0 M</td><td class="num">2</td><td class="num"><b>5,2</b></td><td class="num">6</td></tr>
+        <tr><td>3</td><td>FNDR · Agua potable rural · informe final<br><span class="note">Monto alto; el informe final exige la recepción de la obra</span></td><td class="num">0,45</td><td class="num">$120,0 M</td><td class="num">14</td><td class="num"><b>3,9</b></td><td class="num">12</td></tr>
+        <tr class="cut out"><td>4</td><td>Subvención a un club deportivo · revisar la rendición recibida<br><span class="note">Receptor privado intermedio (T11). <b>No cabe esta semana</b>: se sugiere la próxima</span></td><td class="num">0,70</td><td class="num">$8,0 M</td><td class="num">6</td><td class="num">0,9</td><td class="num">4</td></tr>
+        <tr class="out"><td>5</td><td>Salud · Programa APS · subir y firmar</td><td class="num">0,18</td><td class="num">$12,0 M</td><td class="num">4</td><td class="num">0,5</td><td class="num">2</td></tr>
+        <tr class="out"><td>6</td><td>Cultura · responder observación (vence 17-05)</td><td class="num">0,82</td><td class="num">$1,8 M</td><td class="num">26</td><td class="num">0,1</td><td class="num">3</td></tr>
+      </table></div>
+      <p class="note">Prioridad = P(observación o atraso) × monto en riesgo (millones) ÷ días hábiles hasta el vencimiento. Usadas: 19 de 20 horas.</p>
+      <div class="callout w">La tarea 5 tiene prioridad baja, pero vence en 4 días. Sugerencia: asignarla a otra persona del equipo (2 horas).</div>
+    </div>
+    <div class="card">
+      <h2>¿Por qué este orden?</h2>
+      <p style="margin:0 0 8px">Esta semana, con las mismas 20 horas:</p>
+      <table>
+        <tr><th>Estrategia</th><th class="num">Pérdida esperada cubierta</th><th class="num">Vence en ≤ 5 días y queda fuera</th></tr>
+        <tr><td>Por fecha de vencimiento</td><td class="num">$60 M</td><td class="num">0</td></tr>
+        <tr><td>Por monto</td><td class="num">$105 M</td><td class="num">1</td></tr>
+        <tr><td><b>Pérdida esperada × urgencia</b> + reasignar la tarea 5</td><td class="num"><b>$107 M</b></td><td class="num"><b>0</b></td></tr>
+      </table>
+      <p class="note">Pérdida esperada = P × monto. En esta cartera chica, el orden coincide con "por monto". La diferencia se mide en carteras grandes simuladas (experimento E6 de la tesis).</p>
+      <h2 style="margin-top:14px">Origen de cada dato</h2>
+      <ul class="chk">
+        <li><span class="ic">P</span><div>Probabilidad del modelo de riesgo (M2, H15), con sus motivos en la pantalla 2.<span class="src">Modelo</span></div></li>
+        <li><span class="ic">$</span><div>Monto en riesgo: transferencias pendientes o monto de la rendición.<span class="src">Regla</span></div></li>
+        <li><span class="ic">d</span><div>Días hábiles: motor de plazos con feriados, según la norma y el año.<span class="src">Regla</span></div></li>
+        <li><span class="ic">h</span><div>Horas estimadas por tipo de tarea; se ajustan con el tiempo real registrado.<span class="src">Historial</span></div></li>
+      </ul>
+      <div class="row np" style="margin-top:10px"><button class="btn">Asignar tareas</button><button class="btn sec">Reordenar a mano</button></div>
+    </div>
+  </div>
+  <div class="ann"><b>Para la tesis:</b> es el componente O1 (optimización simple, tipo mochila con un algoritmo voraz). Une el modelo de riesgo (M2) con el motor de plazos (R2) y convierte una predicción en una decisión de trabajo.</div>
+</section>
+
+<!-- ============ PANTALLA 6: TABLERO DE KPI ============ -->
+<section class="scr" id="tablero">
+  <h1>Tablero de gestión de convenios</h1>
+  <p class="sub">Para DAF, la alcaldía y el concejo. Compara la comuna con <b>comunas similares</b> (mismo grupo SUBDERE), no con todas. No muestra datos por funcionario.</p>
+  <div class="grid g4">
+    <div class="card kpi"><div class="n">92%</div><div class="l">K-M1 · informes mensuales a tiempo <span class="pill warn">meta 95%</span></div></div>
+    <div class="card kpi"><div class="n">9,8%</div><div class="l">K-M2 · monto observado / rendido <span class="pill warn">línea base</span></div></div>
+    <div class="card kpi"><div class="n">18</div><div class="l">K-M3 · días hábiles para responder (mediana) <span class="pill ok">bajo el plazo</span></div></div>
+    <div class="card kpi"><div class="n">$23 M</div><div class="l">K-M5 · pendiente con más de 90 días <span class="pill bad">meta $0</span></div></div>
+  </div>
+  <div class="grid g32" style="margin-top:14px">
+    <div class="card">
+      <h2>Índice de gestión de convenios (IGC-0) <span class="src">Regla</span></h2>
+      <div class="row" style="gap:18px;align-items:flex-end">
+        <div><div class="big">82,5</div><div class="note">Valle Alto (ficticio)</div></div>
+        <div><div style="font-size:22px;font-weight:700">85,1</div><div class="note">Mediana del grupo 5 en la región*</div></div>
+        <div><div style="font-size:22px;font-weight:700">85,6</div><div class="note">Región*</div></div>
+      </div>
+      <h2 style="margin-top:16px">Componentes frente a la mediana del grupo</h2>
+      <div class="cmp">
+        <span>A · Cumplimiento</span><div class="bar"><i style="width:82%;background:var(--warn)"></i></div><span>82,0</span>
+        <span class="note">mediana grupo</span><div class="bar"><i style="width:88.3%;background:#9aa4b2"></i></div><span class="note">88,3</span>
+        <span>B · Calidad</span><div class="bar"><i style="width:90.2%;background:var(--warn)"></i></div><span>90,2</span>
+        <span class="note">mediana grupo</span><div class="bar"><i style="width:93%;background:#9aa4b2"></i></div><span class="note">93,0</span>
+        <span>C · Resolución</span><div class="bar"><i style="width:68%;background:var(--warn)"></i></div><span>68,0</span>
+        <span class="note">mediana grupo</span><div class="bar"><i style="width:72.5%;background:#9aa4b2"></i></div><span class="note">72,5</span>
+      </div>
+      <div class="callout">La mayor brecha está en <b>cumplimiento</b>: 18% de lo transferido en 2023 sigue sin rendir. Acción sugerida: revisar los 2 convenios con más de 90 días (pantalla 2).</div>
+      <p class="note">IGC-0 = 100 × (0,4·A + 0,4·B + 0,2·C). C depende en parte del otorgante, que es quien aprueba.<br>* Valores reales del IGC-0 calculado con datos públicos de INFOSISREC al 14-12-2026 (experimento E9). Valle Alto es ficticio.</p>
+    </div>
+    <div class="card">
+      <h2>Evolución trimestral del IGC-0 <span class="note">(eje desde 75)</span></h2>
+      <div class="trend">
+        <div><span style="height:43px"></span>2026-T2<br>79,8</div>
+        <div><span style="height:50px"></span>2026-T3<br>80,6</div>
+        <div><span style="height:62px"></span>2026-T4<br>81,9</div>
+        <div><span style="height:68px;background:var(--pri)"></span>2027-T1<br><b>82,5</b></div>
+      </div>
+      <p class="note">El cambio de norma (julio 2026) afecta a todas las comunas por igual: por eso se compara con el grupo.</p>
+      <h2 style="margin-top:14px">Valor de la herramienta</h2>
+      <table>
+        <tr><td>K-P4 · Observaciones con alerta previa</td><td class="num"><b>6 de 8</b></td></tr>
+        <tr><td>K-M6 · Observaciones repetidas (mismo tipo y otorgante)</td><td class="num">3 → 1</td></tr>
+        <tr><td>K-P6 · Minutos por ficha de convenio</td><td class="num">45 → 8</td></tr>
+      </table>
+      <h2 style="margin-top:14px">Estado de los modelos <span class="note">(equipo técnico)</span></h2>
+      <table>
+        <tr><td>M1 · Exactitud de la lectura, en uso <span class="src">IA</span></td><td class="num">93% <span class="pill ok">OK</span></td></tr>
+        <tr><td>M2 · Calibración del riesgo <span class="src">Modelo</span></td><td class="num">Brier 0,11 <span class="pill ok">OK</span></td></tr>
+        <tr><td>Deriva de los datos (PSI)</td><td class="num">0,08 <span class="pill ok">OK</span></td></tr>
+        <tr><td>Alertas descartadas por las personas</td><td class="num">21% <span class="pill warn">vigilar</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="ann"><b>Para la tesis:</b> son los KPI de 4 niveles (K-M, K-P, K-ML y el índice IGC) de la especificación. La línea base real del IGC-0 de las 15 comunas está en <code>05-experimentos/e9-igc</code>. Con datos por proyecto, el IGC completo agrega a tiempo, días para responder y antigüedad.</div>
+</section>
+
+</main>
+<footer>Convenios al día · maqueta de tesis · datos ficticios · página sin dependencias externas, pensada para equipos de gama baja y conexión lenta</footer>
+<script>
+(function(){
+  var ids=["ingreso","calendario","rendicion","observaciones","cola","tablero"];
+  function show(){
+    var h=(location.hash||"#ingreso").slice(1); if(ids.indexOf(h)<0)h="ingreso";
+    ids.forEach(function(i){document.getElementById(i).className="scr"+(i===h?" on":"");});
+    var a=document.querySelectorAll("#nav a");
+    for(var k=0;k<a.length;k++){a[k].className=a[k].getAttribute("href")==="#"+h?"on":"";}
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show); show();
+  window.addEventListener("beforeprint",function(){var s=document.querySelector("section.scr.on");if(s)s.classList.add("print");});
+  window.addEventListener("afterprint",function(){var s=document.querySelector(".print");if(s)s.classList.remove("print");});
+})();
+</script>
+<noscript><style>section.scr{display:block;margin-bottom:30px}</style></noscript>
+</body>
+</html>

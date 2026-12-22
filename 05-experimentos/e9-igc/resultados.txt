@@ -1,0 +1,40 @@
+SENSIBILIDAD (Spearman vs base 0.4/0.4/0.2):
+  iguales (1/3): 0.986
+  sin resolución (0.5/0.5/0): 0.939
+  calidad primero (0.25/0.5/0.25): 0.982
+  cumplimiento primero (0.5/0.25/0.25): 0.993
+
+COMUNA | grupo | %pub | A cohorte23 | B calidad | C resol | IGC-0 | rank | rango P5-P95 (5000 pesos aleatorios)
+Illapel | 3 | 96% | 92.0 | 98.6 | 87.9 | 93.8 | 1 | 1-2
+Ovalle | 3 | 93% | 92.3 | 98.0 | 82.2 | 92.6 | 2 | 2-4
+Monte Patria | 5 | 98% | 92.6 | 96.9 | 80.9 | 92.0 | 3 | 3-4
+Andacollo | 3 | 97% | 94.3 | 96.6 | 77.9 | 92.0 | 4 | 1-6
+Canela | 5 | 96% | 93.4 | 94.6 | 78.9 | 91.0 | 5 | 3-6
+Los Vilos | 4 | 94% | 91.1 | 92.3 | 78.2 | 89.0 | 6 | 6-7
+Vicuña | 4 | 91% | 86.2 | 95.3 | 80.5 | 88.7 | 7 | 4-11
+Combarbalá | 5 | 94% | 88.3 | 93.0 | 72.6 | 87.1 | 8 | 8-10
+Paihuano | 4 | 96% | 89.5 | 90.0 | 75.0 | 86.8 | 9 | 7-10
+Río Hurtado | 5 | 97% | 89.2 | 87.2 | 72.5 | 85.1 | 10 | 9-13
+La Serena | 2 | 66% | 89.3 | 89.7 | 65.1 | 84.6 | 11 | 10-13
+Punitaqui | 5 | 98% | 77.8 | 94.6 | 71.9 | 83.3 | 12 | 8-13
+Coquimbo | 2 | 92% | 88.8 | 91.9 | 48.5 | 82.0 | 13 | 10-15
+Salamanca | 5 | 96% | 74.5 | 90.4 | 67.5 | 79.5 | 14 | 12-14
+La Higuera | 5 | 99% | 63.1 | 83.7 | 64.7 | 71.7 | 15 | 14-15
+
+PROMEDIO POR GRUPO SUBDERE (IGC-0, simple):
+  grupo 2: n=2 media=83.3 min=82.0 max=84.6
+  grupo 3: n=3 media=92.8 min=92.0 max=93.8
+  grupo 4: n=3 media=88.2 min=86.8 max=89.0
+  grupo 5: n=7 media=84.2 min=71.7 max=92.0
+
+DENTRO DE GRUPO (puntaje relativo a la mediana del grupo):
+  g2: La Serena +1.3, Coquimbo -1.3
+  g3: Illapel +1.3, Ovalle +0.0, Andacollo -0.6
+  g4: Los Vilos +0.3, Vicuña +0.0, Paihuano -1.9
+  g5: Monte Patria +6.9, Canela +5.9, Combarbalá +2.0, Río Hurtado +0.0, Punitaqui -1.8, Salamanca -5.6, La Higuera -13.4
+
+Correlación entre componentes (Pearson, n=15):
+  A-B 0.64 | A-C 0.42 | B-C 0.62
+  IGC-0 vs log(transferido) 0.05
+
+REGIÓN: A=88.8 B=92.6 C=65.4 IGC-0=85.6

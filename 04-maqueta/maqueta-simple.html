@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convenios al día · versión de prueba</title>
+<!-- Maqueta simple para conversar con funcionarios municipales. Datos ficticios, sin logos. Un solo archivo, sin conexión a internet. -->
+<style>
+:root{--tx:#1c2330;--mut:#5d6776;--bd:#dde2e9;--bg:#f4f6f9;--pri:#1f5fa8;--pril:#e8f0fb;--ok:#1d7a46;--okl:#e5f4eb;--am:#8a5a00;--aml:#fff3d4;--ro:#a52222;--rol:#fde7e7}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:var(--bg)}
+.app{display:flex;min-height:100vh}
+aside{width:220px;background:#fff;border-right:1px solid var(--bd);padding:18px 12px;flex:0 0 220px}
+.logo{font-weight:700;font-size:19px;padding:0 10px 4px}
+.muni{font-size:13px;color:var(--mut);padding:0 10px 18px}
+aside a{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:8px;color:var(--tx);text-decoration:none;margin-bottom:4px}
+aside a:hover{background:var(--bg)}
+aside a.on{background:var(--pril);color:var(--pri);font-weight:600}
+.cnt{background:var(--ro);color:#fff;border-radius:10px;font-size:12px;padding:0 7px;font-weight:700}
+main{flex:1;padding:26px 30px;max-width:900px}
+section{display:none}section.on{display:block}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:18px;margin:26px 0 10px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.item{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
+a.item:hover{border-color:#b9cdea}
+.dot{width:14px;height:14px;border-radius:50%;flex:0 0 14px}
+.ro .dot,.dot.ro{background:var(--ro)}.am .dot,.dot.am{background:#e0a100}.ok .dot,.dot.ok{background:var(--ok)}
+.item .t{font-weight:600}
+.item .d{color:var(--mut);font-size:15px}
+.item .r{margin-left:auto;text-align:right;white-space:nowrap;font-size:15px}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:14px;font-weight:600}
+.tag.ro{background:var(--rol);color:var(--ro)}.tag.am{background:var(--aml);color:var(--am)}.tag.ok{background:var(--okl);color:var(--ok)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nums .card{text-align:center;margin:0}
+.nums b{display:block;font-size:30px}
+.nums span{color:var(--mut);font-size:15px}
+.btn{display:inline-block;border:0;background:var(--pri);color:#fff;font:inherit;font-size:16px;padding:11px 18px;border-radius:8px;cursor:pointer;text-decoration:none}
+.btn.sec{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.field{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.field:last-child{border:0}
+.field span:first-child{color:var(--mut)}
+.field span:last-child{text-align:right;font-weight:600}
+.note{background:var(--pril);border-radius:8px;padding:10px 14px;font-size:15px;margin:12px 0}
+.warn{background:var(--aml);border-radius:8px;padding:10px 14px;font-size:15px;margin:12px 0}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.chk label:last-child{border:0}
+.chk input{width:20px;height:20px;margin-top:3px;flex:0 0 20px}
+.chk small{display:block;color:var(--mut);font-size:14px}
+.big{font-size:54px;font-weight:700;line-height:1}
+textarea{width:100%;min-height:150px;font:inherit;font-size:15px;padding:12px;border:1px solid var(--bd);border-radius:8px}
+.back{color:var(--pri);text-decoration:none;font-size:15px}
+.demo{position:fixed;right:10px;bottom:10px;background:#333;color:#fff;font-size:12px;padding:4px 10px;border-radius:6px;opacity:.75}
+@media (max-width:760px){
+  .app{display:block}
+  aside{width:auto;border:0;border-bottom:1px solid var(--bd);padding:10px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .logo,.muni{padding:0 6px}.muni{width:100%;padding-bottom:4px}
+  aside a{margin:0;padding:8px 10px;font-size:15px}
+  main{padding:18px 14px}
+  .nums b{font-size:24px}
+  .item{flex-wrap:wrap;gap:4px 12px}
+  .item > div:nth-child(2){flex:1;min-width:0}
+  .item .r{font-size:14px;width:100%;margin-left:26px;text-align:left}
+  aside a{gap:6px}
+  .nums span{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">Convenios al día</div>
+  <div class="muni">Municipio de Valle Alto · Finanzas</div>
+  <a href="#hoy">Hoy <span class="cnt">3</span></a>
+  <a href="#convenios">Convenios</a>
+  <a href="#rendir">Rendir</a>
+  <a href="#observaciones">Observaciones <span class="cnt">1</span></a>
+</aside>
+<main>
+
+<!-- HOY -->
+<section id="hoy">
+  <h1>Buenos días, Carolina</h1>
+  <p class="sub">Lunes 12 de abril · Esto es lo que necesita atención.</p>
+  <div class="nums">
+    <div class="card"><b>38</b><span>convenios activos</span></div>
+    <div class="card"><b style="color:var(--ro)">3</b><span>vencen esta semana</span></div>
+    <div class="card"><b style="color:var(--am)">1</b><span>observación por responder</span></div>
+  </div>
+  <h2>Para esta semana</h2>
+  <a class="card item ro" href="#rendir">
+    <span class="dot"></span>
+    <div><div class="t">Informe de marzo · Plaza Los Aromos</div><div class="d">Faltan 2 documentos y hay 1 factura con problema</div></div>
+    <div class="r"><span class="tag ro">Vence el miércoles</span></div>
+  </a>
+  <a class="card item ro" href="#convenios">
+    <div class="dot"></div>
+    <div><div class="t">Informe de marzo · Sede vecinal El Molle</div><div class="d">Sin gastos este mes, pero igual hay que informarlo</div></div>
+    <div class="r"><span class="tag ro">Vence el miércoles</span></div>
+  </a>
+  <a class="card item am" href="#observaciones">
+    <span class="dot"></span>
+    <div><div class="t">Responder observación · Talleres culturales</div><div class="d">Faltan las listas de asistencia de diciembre</div></div>
+    <div class="r"><span class="tag am">Quedan 26 días</span></div>
+  </a>
+  <a class="card item ok" href="#convenios">
+    <span class="dot"></span>
+    <div><div class="t">Informe de marzo · Programa de salud</div><div class="d">Todo listo. Solo falta subirlo a SISREC y firmar</div></div>
+    <div class="r"><span class="tag ok">Listo</span></div>
+  </a>
+</section>
+
+<!-- CONVENIOS -->
+<section id="convenios">
+  <div id="lista">
+    <h1>Convenios</h1>
+    <p class="sub">Todos los convenios activos del municipio, ordenados por urgencia.</p>
+    <a class="card item ro" href="#convenios" onclick="verFicha();return false">
+      <span class="dot"></span>
+      <div><div class="t">Plaza Los Aromos</div><div class="d">Gobierno Regional · FRIL · $79.850.000</div></div>
+      <div class="r">Próximo informe<br><b>14 de abril</b></div>
+    </a>
+    <div class="card item ro">
+      <span class="dot"></span>
+      <div><div class="t">Sede vecinal El Molle</div><div class="d">SUBDERE · PMU · $45.000.000</div></div>
+      <div class="r">Próximo informe<br><b>14 de abril</b></div>
+    </div>
+    <div class="card item ok">
+      <span class="dot"></span>
+      <div><div class="t">Programa de apoyo a la atención primaria</div><div class="d">Servicio de Salud · $12.000.000</div></div>
+      <div class="r">Próximo informe<br><b>16 de abril</b></div>
+    </div>
+    <div class="card item am">
+      <span class="dot"></span>
+      <div><div class="t">Talleres culturales</div><div class="d">Fondo de cultura · $8.400.000 · 1 observación</div></div>
+      <div class="r">Responder antes del<br><b>17 de mayo</b></div>
+    </div>
+    <div class="card item ok">
+      <span class="dot"></span>
+      <div><div class="t">Agua potable rural</div><div class="d">Gobierno Regional · FNDR · $120.000.000</div></div>
+      <div class="r">Informe final<br><b>30 de abril</b></div>
+    </div>
+    <p style="color:var(--mut);font-size:15px">… y 33 convenios más, al día.</p>
+    <div class="row"><button class="btn" onclick="verFicha()">+ Agregar convenio (subir PDF o foto)</button></div>
+  </div>
+
+  <div id="ficha" style="display:none">
+    <a class="back" href="#convenios" onclick="verLista();return false">← Volver a convenios</a>
+    <h1 style="margin-top:8px">Plaza Los Aromos</h1>
+    <p class="sub">El sistema leyó el convenio. Revise que los datos estén bien y confirme.</p>
+    <div class="card">
+      <div class="field"><span>Quién transfiere</span><span>Gobierno Regional (FRIL)</span></div>
+      <div class="field"><span>Monto</span><span>$79.850.000</span></div>
+      <div class="field"><span>Para qué</span><span>Mejoramiento de la plaza: pavimentos, luminarias y juegos</span></div>
+      <div class="field"><span>Qué gastos se pueden rendir</span><span>Solo obras. No honorarios ni gastos administrativos</span></div>
+      <div class="field"><span>Cómo se rinde</span><span>Informe mensual en SISREC, dentro de 15 días hábiles</span></div>
+      <div class="field"><span>Plazo de la obra</span><span>240 días <span class="tag am">Revisar</span></span></div>
+      <div class="field"><span>Vigencia del convenio</span><span>Hasta el 31-12-2028</span></div>
+    </div>
+    <div class="warn"><b>Revisar:</b> no queda claro si los 240 días se cuentan desde la firma o desde la resolución (página 5).</div>
+    <div class="warn"><b>Falta en el convenio:</b> el plazo para devolver fondos no usados. Conviene pedírselo al Gobierno Regional.</div>
+    <div class="row">
+      <button class="btn">Confirmar y crear calendario</button>
+      <button class="btn sec">Corregir un dato</button>
+    </div>
+  </div>
+</section>
+
+<!-- RENDIR -->
+<section id="rendir">
+  <h1>Informe de marzo · Plaza Los Aromos</h1>
+  <p class="sub">Vence el miércoles 14 de abril. Revise lo que falta antes de subirlo a SISREC.</p>
+  <div class="card chk">
+    <label><input type="checkbox" checked disabled><span>Facturas del mes<small>4 facturas, todas válidas en el SII</small></span></label>
+    <label><input type="checkbox" checked disabled><span>Los montos cuadran con la cartola del banco</span></label>
+    <label><input type="checkbox" checked disabled><span>Fotos de avance de la obra<small>6 fotos con fecha y ubicación</small></span></label>
+    <label><input type="checkbox" onchange="revisar()"><span>Acta de visita del inspector de la obra<small>Pedir a Obras · Para obras, la factura sola no basta</small></span></label>
+    <label><input type="checkbox" onchange="revisar()"><span>Hoja del libro de obras de marzo<small>Pedir a Obras</small></span></label>
+  </div>
+  <div class="card" style="border-color:#f0c4c4;background:#fffafa">
+    <b style="color:var(--ro)">Problema encontrado</b>
+    <p style="margin:6px 0 0">La factura N° 8841 ($3.120.000) tiene fecha del 2 de febrero, antes de que se aprobara el convenio (8 de febrero). Ese gasto no se puede rendir.</p>
+    <label style="display:flex;gap:10px;align-items:center;margin-top:10px;cursor:pointer"><input type="checkbox" onchange="revisar()" style="width:20px;height:20px">Ya la saqué de esta rendición</label>
+  </div>
+  <div class="row">
+    <button class="btn" id="descargar" disabled>Preparar para subir a SISREC</button>
+    <button class="btn sec" onclick="window.print()">Imprimir lista</button>
+  </div>
+  <p id="msg" style="color:var(--mut);font-size:15px">Faltan 3 cosas. Cuando estén listas, el botón se activa. Usted sube y firma en SISREC.</p>
+</section>
+
+<!-- OBSERVACIONES -->
+<section id="observaciones">
+  <h1>Observación · Talleres culturales</h1>
+  <p class="sub">Rendición de enero · recibida el 22 de marzo</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap">
+    <div class="card" style="flex:2;min-width:260px">
+      <b>Lo que dice la observación</b>
+      <p style="margin:6px 0 0;color:var(--mut)">"Se observan $1.840.000 por talleres de diciembre y enero, sin antecedentes que acrediten la ejecución de las actividades ni la participación de los beneficiarios."</p>
+      <div class="note"><b>En simple:</b> piden demostrar que los talleres se hicieron y quiénes asistieron.</div>
+    </div>
+    <div class="card" style="flex:1;min-width:180px;text-align:center">
+      <div class="big">26</div>
+      <div>días hábiles para responder</div>
+      <div style="color:var(--mut);font-size:15px;margin-top:4px">Vence el 17 de mayo</div>
+    </div>
+  </div>
+  <h2>Qué hay que juntar</h2>
+  <div class="card chk">
+    <label><input type="checkbox" checked disabled><span>Listas de asistencia de enero</span></label>
+    <label><input type="checkbox"><span>Listas de asistencia de diciembre<small>Pedir a DIDECO</small></span></label>
+    <label><input type="checkbox"><span>Fotos de los talleres con fecha</span></label>
+    <label><input type="checkbox"><span>Informe del monitor<small>Ojo: es casi igual al de febrero. Revíselo antes de enviarlo</small></span></label>
+  </div>
+  <h2>Borrador de respuesta</h2>
+  <p style="color:var(--mut);font-size:15px;margin-top:-4px">Escrito por el sistema. Revíselo y cámbielo lo que necesite.</p>
+  <textarea>En respuesta a la observación de la rendición de enero, se adjuntan los antecedentes que acreditan la ejecución de los talleres de diciembre y enero:
+
+1. Listas de asistencia firmadas por sesión.
+2. Registro fotográfico con fecha.
+3. Informe de actividades del monitor.</textarea>
+  <div class="row">
+    <button class="btn">Guardar y enviar a DIDECO</button>
+    <button class="btn sec">Marcar como respondida</button>
+  </div>
+</section>
+
+</main>
+</div>
+<div class="demo">Versión de prueba · datos inventados</div>
+<script>
+var ids=["hoy","convenios","rendir","observaciones"];
+function show(){var h=(location.hash||"#hoy").slice(1);if(ids.indexOf(h)<0)h="hoy";
+  ids.forEach(function(i){document.getElementById(i).className=i===h?"on":"";});
+  var a=document.querySelectorAll("aside a");for(var k=0;k<a.length;k++)a[k].className=a[k].getAttribute("href")==="#"+h?"on":"";
+  if(h!=="convenios")verLista();window.scrollTo(0,0);}
+function verFicha(){document.getElementById("lista").style.display="none";document.getElementById("ficha").style.display="block";window.scrollTo(0,0);}
+function verLista(){document.getElementById("lista").style.display="block";document.getElementById("ficha").style.display="none";}
+function revisar(){var c=document.querySelectorAll('#rendir input[type=checkbox]:not([disabled])'),f=0;
+  for(var i=0;i<c.length;i++)if(!c[i].checked)f++;
+  document.getElementById("descargar").disabled=f>0;
+  document.getElementById("msg").textContent=f>0?("Faltan "+f+(f===1?" cosa.":" cosas.")+" Cuando estén listas, el botón se activa. Usted sube y firma en SISREC."):"Todo listo. Prepare el archivo y súbalo a SISREC con su firma.";}
+window.addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>

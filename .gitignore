@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+Thumbs.db
+.DS_Store
+*.tmp
+# Datos descargados o con licencia por confirmar (no subir)
+datos-privados/
