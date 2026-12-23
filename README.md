@@ -2,7 +2,7 @@
 
 Herramienta para que los municipios cumplan sus **convenios de transferencia** y rindan a tiempo, completos y sin observaciones, **antes** de subir la rendición a SISREC.
 
-Es el proyecto de tesis (INACAP), piloteado en la Región de Coquimbo y diseñado a escala nacional.
+Es el proyecto de (INACAP), piloteado en la Región de Coquimbo y diseñado a escala nacional.
 
 > Esta carpeta contiene **solo** "Convenios al día". La idea anterior, **Ficha del Vecino** (reportes de vecinos con foto e inspección en terreno), está en `D:\Proyectos\FichaDelVecino`, junto con las ideas intermedias (Cartera Royalty, asistente financiero), en su carpeta `investigacion/`.
 
@@ -36,7 +36,7 @@ Es el proyecto de tesis (INACAP), piloteado en la Región de Coquimbo y diseñad
 
 ## Reglas del proyecto
 
-- La tesis usa **solo datos públicos y entrevistas con consentimiento**, separada de la práctica en la Municipalidad de Coquimbo.
+- Usa **solo datos públicos y entrevistas con consentimiento**, separada de la práctica en la Municipalidad de Coquimbo.
 - Enfoque **"sin culpas"**: no se nombra a funcionarios ni a privados.
 - Las demos usan datos ficticios y **sin logos** municipales ni oficiales.
 - Todos los datos y la IA, **en Chile**.
